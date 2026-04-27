@@ -1,0 +1,55 @@
+{
+  // ---- Sub-agents & orchestration ----
+  // Allow agents to invoke sub-agents (required for orchestrator workflows)
+  "chat.subagents.allowInvocationsFromSubagents": true,
+  // Allow custom .agent.md files to be used as subagent targets (required for orchestrator → developer/analyst/etc. calls)
+  "chat.agent.maxRequests": 25,
+
+  // ---- Autopilot (auto-approve all tool calls) ----
+  "chat.autopilot.enabled": true,
+  "chat.permissions.default": "autoApprove",
+  // Show summary of changed files at the end of each response (visibility under autopilot)
+  "chat.checkpoints.showFileChanges": true,
+
+  // ---- BMAD artifact discovery ----
+  "chat.agentFilesLocations":        { ".agents": true },
+  "chat.agentSkillsLocations":       { ".agents/skills": true },
+  "chat.promptFilesLocations":       { ".agents/skills": true },
+  "chat.instructionsFilesLocations": { "_bmad": true },
+
+  // ---- Instructions discovery ----
+  // Auto-include .instructions.md files referenced via Markdown links
+  "chat.includeReferencedInstructions": true,
+  // Auto-discover relevant files to edit when using #codebase (Preview)
+  "github.copilot.chat.codesearch.enabled": true,
+  // Enable browser tools for agents (Experimental — useful for frontend projects)
+  "workbench.browser.enableChatTools": true,
+  // Explicitly enable agent skills
+  "chat.useAgentSkills": true,
+  // BMAD uses its own config, not CLAUDE.md
+  "chat.useClaudeMdFile": false,
+
+  // ---- File associations ----
+  "files.associations": {
+    "*.agent.md": "markdown",
+    "*.prompt.md": "markdown",
+    "SKILL.md": "markdown",
+    "active_project": "plaintext"
+  },
+
+  // Exclude generated / noise from explorer and search
+  "files.exclude": {
+    "**/.wip": false
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.git": true
+  },
+
+  // ---- Commit message generation ----
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Пиши commit-сообщения на русском языке. Используй conventional commits: feat/fix/docs/refactor/test/chore. Первая строка — до 72 символов. Не упоминай имена файлов если это не критично для понимания."
+    }
+  ]
+}
